@@ -135,6 +135,7 @@ public static class LoaderTools
 
     public static void Restart(bool autoRejoin = false, bool? debugger = null)
     {
+        SaveTextureCache();
         Shared.Launcher.ReleaseInstanceLock();
         Launcher.Game.DiscordRpc?.Dispose();
         Start(autoRejoin, debugger ?? Debugger.IsAttached);
@@ -225,5 +226,33 @@ public static class LoaderTools
                     | BindingFlags.Instance
             )
             .Any(c => c.IsStatic);
+    }
+
+    internal static void SaveTextureCache()
+    {
+        try
+        {
+            object fileTextures = AccessTools
+                .Field("VRage.Render11.Common.MyManagers:FileTextures")
+                ?.GetValue(null);
+
+            if (fileTextures is null)
+                return;
+
+            object cache = AccessTools
+                .DeclaredField(fileTextures.GetType(), "m_lowMipMapTextureCache")
+                .GetValue(fileTextures);
+
+            if (cache is null)
+                return;
+
+            AccessTools
+                .DeclaredMethod(cache.GetType(), "Save", [typeof(bool)])
+                .Invoke(cache, [false]);
+        }
+        catch (Exception e)
+        {
+            LogFile.Warn($"Failed to save the low mip texture cache: {e}");
+        }
     }
 }
