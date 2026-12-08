@@ -93,7 +93,7 @@ static class Program
         string pulsarDir = Path.Combine(dataDir, "SE1");
 
         LogFile.Init(pulsarDir);
-        LogFile.WriteLine($"Starting Pulsar v{asmName.Version.ToString(3)}");
+        LogFile.WriteLine($"Starting Syntrix-Loader (Pulsar v{asmName.Version.ToString(3)})");
         LogFile.WriteLine($"Flavour: {asmName.Name}");
         LogFile.WriteLine($"Platform: {Tools.Platform}");
         LogFile.WriteLine($"Runtime: {Tools.Runtime}");
