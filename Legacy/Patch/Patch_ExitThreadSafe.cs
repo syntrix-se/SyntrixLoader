@@ -13,7 +13,7 @@ public class Patch_ExitThreadSafe
     public static bool Prefix()
     {
         Launcher.Game.DiscordRpc?.Dispose();
-        LoaderTools.SaveTextureCache();
+        LoaderTools.SaveTextureCache("exit");
         Process.GetCurrentProcess().Kill();
         return false;
     }

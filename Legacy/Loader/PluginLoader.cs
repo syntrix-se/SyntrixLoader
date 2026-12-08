@@ -71,6 +71,9 @@ public class PluginLoader : IHandleInputPlugin
         Assembly currentAssembly = Assembly.GetExecutingAssembly();
         new Harmony(currentAssembly.GetName().Name + ".Late").PatchCategory("Late");
 
+        // Syntrix-Loader: Mipmap-Cache auch beim Verlassen einer Welt speichern.
+        MySession.OnUnloaded += () => LoaderTools.SaveTextureCache("world unloaded");
+
         InstantiatePlugins();
         LogFile.WriteLine($"Initializing {plugins.Count} plugins");
         SplashManager.Instance?.SetText($"Initializing {plugins.Count} plugins");

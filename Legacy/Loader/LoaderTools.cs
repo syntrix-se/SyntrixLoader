@@ -135,7 +135,7 @@ public static class LoaderTools
 
     public static void Restart(bool autoRejoin = false, bool? debugger = null)
     {
-        SaveTextureCache();
+        SaveTextureCache("restart");
         Shared.Launcher.ReleaseInstanceLock();
         Launcher.Game.DiscordRpc?.Dispose();
         Start(autoRejoin, debugger ?? Debugger.IsAttached);
@@ -228,7 +228,18 @@ public static class LoaderTools
             .Any(c => c.IsStatic);
     }
 
-    internal static void SaveTextureCache()
+    // Syntrix-Loader: Sperre gegen gleichzeitiges Speichern, Anlass im Log.
+    private static readonly object textureCacheLock = new();
+
+    internal static void SaveTextureCache(string reason)
+    {
+        lock (textureCacheLock)
+        {
+            SaveTextureCacheLocked(reason);
+        }
+    }
+
+    private static void SaveTextureCacheLocked(string reason)
     {
         try
         {
@@ -249,10 +260,12 @@ public static class LoaderTools
             AccessTools
                 .DeclaredMethod(cache.GetType(), "Save", [typeof(bool)])
                 .Invoke(cache, [false]);
+
+            LogFile.WriteLine($"Saved the low mip texture cache ({reason})");
         }
         catch (Exception e)
         {
-            LogFile.Warn($"Failed to save the low mip texture cache: {e}");
+            LogFile.Warn($"Failed to save the low mip texture cache ({reason}): {e}");
         }
     }
 }
