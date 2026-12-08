@@ -34,7 +34,7 @@ public static class PlayerConsent
                 + "\r\n"
                 + "NO:   None of your data will be sent to nor stored\r\n"
                 + "on our statistics server.\r\n"
-                + "Pulsar will still connect to download the statistics shown.\r\n"
+                + "Syntrix-Loader will still connect to download the statistics shown.\r\n"
         );
 
         ScreenTools

@@ -37,7 +37,7 @@ public static class PlayerConsent
                     + "\r\n"
                     + "\r\n"
                     + "NO:   None of your data will be sent to nor stored on our statistics server.\r\n"
-                    + "         Pulsar will still connect to download the statistics shown.\r\n"
+                    + "         Syntrix-Loader will still connect to download the statistics shown.\r\n"
             ),
             size: new Vector2(0.6f, 0.6f),
             messageCaption: new StringBuilder("Consent"),

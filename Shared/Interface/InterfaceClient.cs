@@ -9,7 +9,7 @@ using Pulsar.Shared.Arguments;
 
 namespace Pulsar.Interface;
 
-public sealed class InterfaceClient(string interfacePath) : IDisposable
+public sealed class InterfaceClient(string interfacePath, bool se1) : IDisposable
 {
     private const int ExitTimeout = 2000;
     private const int StartupTimeout = 10000;
@@ -35,7 +35,7 @@ public sealed class InterfaceClient(string interfacePath) : IDisposable
         string message,
         PromptButtons buttons = PromptButtons.Ok,
         PromptIcon icon = PromptIcon.None,
-        string caption = "Pulsar"
+        string caption = "Syntrix-Loader"
     )
     {
         PromptRequest request = new()
@@ -134,7 +134,7 @@ public sealed class InterfaceClient(string interfacePath) : IDisposable
         ProcessStartInfo startInfo = new()
         {
             FileName = interfacePath,
-            Arguments = Tools.IsProton() ? "-software" : string.Empty,
+            Arguments = (se1 ? "-se1" : "-se2") + (Tools.IsProton() ? " -software" : string.Empty),
             WorkingDirectory = Path.GetDirectoryName(interfacePath),
             UseShellExecute = false,
             RedirectStandardInput = true,

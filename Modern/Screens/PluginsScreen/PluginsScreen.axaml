@@ -22,7 +22,7 @@
 						FontSize="25"
 						FontWeight="Normal"
 						Foreground="White"
-						Text="Pulsar"/>
+						Text="Syntrix-Loader"/>
 				<Button Name="CornerCancelButton"  
 						Width="40" 
 						Height="40" 

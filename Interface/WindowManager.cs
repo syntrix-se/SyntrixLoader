@@ -142,7 +142,7 @@ internal sealed class WindowManager(IClassicDesktopStyleApplicationLifetime desk
     {
         public FallbackOwner(bool dialog = true)
         {
-            Title = "Pulsar";
+            Title = "Syntrix-Loader";
             Width = 1;
             Height = 1;
             Opacity = 0;

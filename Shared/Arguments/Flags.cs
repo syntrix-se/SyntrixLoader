@@ -38,7 +38,7 @@ public sealed class Flags
         {
             Assembly assembly = Assembly.GetEntryAssembly();
             Version version = assembly.GetName().Version;
-            return $"Pulsar v{version.ToString(3)}";
+            return $"Syntrix-Loader (Pulsar v{version.ToString(3)})";
         }
     }
 

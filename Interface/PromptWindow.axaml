@@ -10,7 +10,7 @@
         SystemDecorations="Full"
         RequestedThemeVariant="Light"
         Background="#FFFFFF"
-        Title="Pulsar">
+        Title="Syntrix-Loader">
 
   <Window.Styles>
     <Style Selector="Button">

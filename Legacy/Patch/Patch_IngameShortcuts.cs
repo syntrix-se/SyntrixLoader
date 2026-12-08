@@ -55,7 +55,7 @@ public static class Patch_IngameShortcuts
             MyMessageBoxStyleEnum.Error,
             MyMessageBoxButtonsType.YES_NO,
             new(text),
-            new("Pulsar Quick Menu"),
+            new("Syntrix-Loader Quick Menu"),
             callback: callback
         );
         box.SkipTransition = true;

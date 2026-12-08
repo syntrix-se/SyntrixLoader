@@ -61,12 +61,12 @@ static class Program
             "Interface" + Tools.ExecutableExtension
         );
 
-        using InterfaceClient interfaceClient = new(guiPath);
+        using InterfaceClient interfaceClient = new(guiPath, false);
         Tools.EarlyInit(interfaceClient);
 
         if (SharedLauncher.IsOtherPulsarRunning())
         {
-            string message = "Pulsar is already running!";
+            string message = "Syntrix-Loader is already running!";
             Tools.ShowMessageBox(message, PromptButtons.Ok, PromptIcon.Error);
             return;
         }
@@ -104,8 +104,8 @@ static class Program
         if (Flags.Current.SplashType == SplashType.Pulsar)
             SplashManager.Instance = new SplashManager();
 
-        SplashManager.Instance?.SetTitle("Pulsar");
-        SplashManager.Instance?.SetText("Starting Pulsar...");
+        SplashManager.Instance?.SetTitle("Syntrix-Loader");
+        SplashManager.Instance?.SetText("Starting Syntrix-Loader...");
 
         ConfigManager.EarlyInit(pulsarDir);
     }

@@ -5,7 +5,7 @@
     <FluentTheme />
     <Style Selector="Window">
       <Setter Property="FontFamily" Value="fonts:Inter#Inter" />
-      <Setter Property="Icon" Value="avares://Interface/Assets/icon.ico" />
+      <Setter Property="Icon" Value="{DynamicResource SyntrixIcon}" />
     </Style>
   </Application.Styles>
 </Application>

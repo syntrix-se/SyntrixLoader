@@ -55,7 +55,7 @@ public class MainPluginMenu(ConfigManager configManager) : PluginScreen(size: ne
         base.RecreateControls(constructor);
 
         // Top
-        MyGuiControlLabel caption = AddCaption("Pulsar", captionScale: 1);
+        MyGuiControlLabel caption = AddCaption("Syntrix-Loader", captionScale: 1);
         AddBarBelow(caption);
 
         // Bottom

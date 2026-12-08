@@ -243,7 +243,7 @@ internal class SourcesScreenViewModel : ScreenViewModel
                 if (exists)
                 {
                     var definition = ScreenTools.GetDefaultOkDialog();
-                    definition.Title = ScreenTools.GetKeyFromString("Pulsar");
+                    definition.Title = ScreenTools.GetKeyFromString("Syntrix-Loader");
                     definition.Content = ScreenTools.GetKeyFromString(
                         $"That local hub already exists!"
                     );
@@ -282,7 +282,7 @@ internal class SourcesScreenViewModel : ScreenViewModel
         )
         {
             var definition = ScreenTools.GetDefaultOkDialog();
-            definition.Title = ScreenTools.GetKeyFromString("Pulsar");
+            definition.Title = ScreenTools.GetKeyFromString("Syntrix-Loader");
             definition.Content = ScreenTools.GetKeyFromString(
                 $"That development folder already exists!"
             );
@@ -292,7 +292,7 @@ internal class SourcesScreenViewModel : ScreenViewModel
         }
 
         var filePrompt = ScreenTools.GetDefaultYesNoDialog();
-        filePrompt.Title = ScreenTools.GetKeyFromString("Pulsar");
+        filePrompt.Title = ScreenTools.GetKeyFromString("Syntrix-Loader");
         filePrompt.Content = ScreenTools.GetKeyFromString("Select a plugin data file?");
 
         ScreenTools

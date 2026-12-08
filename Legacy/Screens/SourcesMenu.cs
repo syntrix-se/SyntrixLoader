@@ -539,7 +539,7 @@ internal class SourcesMenu(SourcesConfig sources) : PluginScreen(size: new Vecto
                         MyGuiSandbox.CreateMessageBox(
                             MyMessageBoxStyleEnum.Error,
                             messageText: new StringBuilder("That local hub already exists!"),
-                            messageCaption: new StringBuilder("Pulsar")
+                            messageCaption: new StringBuilder("Syntrix-Loader")
                         )
                     );
                     return;
@@ -573,7 +573,7 @@ internal class SourcesMenu(SourcesConfig sources) : PluginScreen(size: new Vecto
                 MyGuiSandbox.CreateMessageBox(
                     MyMessageBoxStyleEnum.Error,
                     messageText: new StringBuilder("That development folder already exists!"),
-                    messageCaption: new StringBuilder("Pulsar")
+                    messageCaption: new StringBuilder("Syntrix-Loader")
                 )
             );
             return;
@@ -582,7 +582,7 @@ internal class SourcesMenu(SourcesConfig sources) : PluginScreen(size: new Vecto
         MyGuiScreenMessageBox dialog = MyGuiSandbox.CreateMessageBox(
             styleEnum: MyMessageBoxStyleEnum.Info,
             buttonType: MyMessageBoxButtonsType.YES_NO,
-            messageCaption: new StringBuilder("Pulsar"),
+            messageCaption: new StringBuilder("Syntrix-Loader"),
             messageText: new StringBuilder("Select a plugin data file?"),
             callback: result =>
             {
