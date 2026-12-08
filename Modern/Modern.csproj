@@ -1,9 +1,9 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <Version>2.4.3</Version>
-    <Product>Pulsar</Product>
-    <Copyright>© 2026 SpaceGT</Copyright>
-    <AssemblyTitle>Pulsar</AssemblyTitle>
+    <Product>Syntrix-Loader</Product>
+    <Copyright>© 2026 SpaceGT; © 2026 Syntrix-Loader</Copyright>
+    <AssemblyTitle>Syntrix-Loader SE2</AssemblyTitle>
     <Description>Plugin and Mod loader for Space Engineers 2</Description>
   </PropertyGroup>
   <PropertyGroup>

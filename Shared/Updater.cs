@@ -26,6 +26,10 @@ public class Updater(string repoName)
 
     public void TryUpdate()
     {
+        // Syntrix-Loader: kein Selbst-Update, sonst ersetzt Pulsars Release den Loader.
+        return;
+
+#pragma warning disable CS0162 // Unreachable code
         Assembly entryAssembly = Assembly.GetEntryAssembly();
         Version localPulsarVer = entryAssembly.GetName().Version;
 
@@ -49,6 +53,7 @@ public class Updater(string repoName)
         PromptResult result = ShowUpdatePrompt(localPulsarVer, remotePulsarVer);
         if (result == PromptResult.Yes)
             Update();
+#pragma warning restore CS0162
     }
 
     private static bool IsWritable(string directory)

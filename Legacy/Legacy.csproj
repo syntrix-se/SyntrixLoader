@@ -1,9 +1,8 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <Version>2.4.3</Version>
-    <Product>Pulsar</Product>
-    <Copyright>© 2026 SpaceGT</Copyright>
-    <AssemblyTitle>Pulsar</AssemblyTitle>
+    <Product>Syntrix-Loader</Product>
+    <Copyright>© 2026 SpaceGT; © 2026 Syntrix-Loader</Copyright>
     <Description>Plugin and Mod loader for Space Engineers 1</Description>
   </PropertyGroup>
   <PropertyGroup>
@@ -28,10 +27,12 @@
   </PropertyGroup>
   <PropertyGroup Condition="'$(TargetFramework)' == 'net48'">
     <AssemblyName>Legacy</AssemblyName>
+    <AssemblyTitle>Syntrix-Loader SE1</AssemblyTitle>
     <StartProgram>$(Pulsar)/Legacy$(ExecutableExtension)</StartProgram>
   </PropertyGroup>
   <PropertyGroup Condition="'$(TargetFramework)' != 'net48'">
     <AssemblyName>Interim</AssemblyName>
+    <AssemblyTitle>Syntrix-Loader SE1 (.NET 10)</AssemblyTitle>
     <StartProgram>$(Pulsar)/Interim$(ExecutableExtension)</StartProgram>
   </PropertyGroup>
   <PropertyGroup>

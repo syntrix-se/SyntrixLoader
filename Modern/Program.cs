@@ -89,8 +89,9 @@ static class Program
 
         var asmName = Assembly.GetExecutingAssembly().GetName();
         string appData = Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData);
-        string dataDir = Flags.Current.UseHome ? Path.Combine(appData, "Pulsar") : baseDir;
-        string pulsarDir = Path.Combine(dataDir, "Modern");
+        // Syntrix-Loader: Datenordner SyntrixLoader\SE2 statt Pulsar\Modern.
+        string dataDir = Flags.Current.UseHome ? Path.Combine(appData, "SyntrixLoader") : baseDir;
+        string pulsarDir = Path.Combine(dataDir, "SE2");
 
         LogFile.Init(pulsarDir);
         LogFile.WriteLine($"Starting Pulsar v{asmName.Version.ToString(3)}");

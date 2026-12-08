@@ -15,7 +15,9 @@ internal class Patch_MainMenuButtons
 {
     private static void Postfix(GameMenu __instance)
     {
-        if (__instance._buttonsPanel == null)
+        // Syntrix-Loader: Keen ruft UpdateButtons beim Abbau des Menues noch einmal auf,
+        // dann ist der SharedUIComponent schon weg. Ab dem Beenden nichts mehr tun.
+        if (Patch_ExitGame.ExitStarted || __instance._buttonsPanel == null)
         {
             return;
         }

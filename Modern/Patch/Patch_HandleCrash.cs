@@ -12,8 +12,14 @@ namespace Pulsar.Modern.Patch;
 [HarmonyPatch(typeof(CrashHandler), "HandlePrimaryException")]
 internal class Patch_HandleCrash
 {
-    private static bool Prefix(Exception ex)
+    private static bool Prefix(Exception ex, bool userReport)
     {
+        // Syntrix-Loader: Nach dem Beenden meldet Keen absichtlich Warnungen der Sitzung als
+        // Ausnahme ("detected as end-of-process", userReport = false). Das ist kein Absturz,
+        // Keens eigene stille Behandlung laufen lassen.
+        if (!userReport)
+            return true;
+
         Log.Default.Flush();
         Log.Default.WriteLine(ex);
         LogFile.GameLog.Write(

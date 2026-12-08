@@ -34,12 +34,8 @@ public class Loader
         LogEnabledPlugins();
 
         StatsClient.BaseUrl = statsServer;
-        StatsClient.Mode = (Flags.Current.NoStats, Steam.IsInitialized) switch
-        {
-            (true, _) => StatsMode.Disabled,
-            (_, true) => StatsMode.Full,
-            _ => StatsMode.Anonymous,
-        };
+        // Syntrix-Loader: keine Nutzungsdaten an Pulsars Statistik-Server.
+        StatsClient.Mode = StatsMode.Disabled;
 
         // Check harmony version
         Version expectedHarmony = new(ConfigManager.HarmonyVersion);

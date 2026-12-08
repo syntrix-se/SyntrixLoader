@@ -18,7 +18,8 @@ public enum StatsMode
 
 public static class StatsClient
 {
-    public static volatile StatsMode Mode = StatsMode.Full;
+    // Syntrix-Loader: Statistik standardmaessig aus.
+    public static volatile StatsMode Mode = StatsMode.Disabled;
     public static bool Enabled => Mode != StatsMode.Disabled;
     public static bool CanSend => Mode == StatsMode.Full;
 

@@ -88,11 +88,9 @@ static class Program
 
         var asmName = Assembly.GetExecutingAssembly().GetName();
         string appData = Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData);
-        string dataDir = Flags.Current.UseHome ? Path.Combine(appData, "Pulsar") : baseDir;
-        string pulsarDir = Path.Combine(dataDir, asmName.Name);
-
-        if (!Directory.Exists(pulsarDir))
-            pulsarDir = Path.Combine(dataDir, "Legacy");
+        // Syntrix-Loader: Legacy und Interim teilen sich SyntrixLoader\SE1.
+        string dataDir = Flags.Current.UseHome ? Path.Combine(appData, "SyntrixLoader") : baseDir;
+        string pulsarDir = Path.Combine(dataDir, "SE1");
 
         LogFile.Init(pulsarDir);
         LogFile.WriteLine($"Starting Pulsar v{asmName.Version.ToString(3)}");
